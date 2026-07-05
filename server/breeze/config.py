@@ -45,11 +45,20 @@ class Node(BaseModel):
     sensor: Literal["aht20_bmp280", "bme688"] = "aht20_bmp280"
 
 
+class Comfort(BaseModel):
+    """Tunable thresholds; defaults are sensible for a temperate climate."""
+    target_c: float = 24.0        # only advise cooling when a room is above this
+    hot_day_c: float = 28.0       # forecast max that triggers night pre-cooling
+    min_gain_kj_kg: float = 3.0   # min enthalpy advantage before advising "open"
+                                  # (≈ 3 °C dry-air equivalent — below this, not worth the walk)
+
+
 class HouseConfig(BaseModel):
     site: Site
     rooms: list[Room]
     windows: list[Window]
     nodes: list[Node]
+    comfort: Comfort = Comfort()
 
     @model_validator(mode="after")
     def _check_references(self) -> "HouseConfig":
