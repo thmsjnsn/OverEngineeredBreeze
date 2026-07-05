@@ -23,6 +23,7 @@ import json
 import logging
 import sqlite3
 import statistics
+import sys
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -270,6 +271,10 @@ def run_once(house: HouseConfig, conn: sqlite3.Connection,
 
 
 def _print_advice(advice: Advice) -> None:
+    # Windows consoles often default to cp1252, which can't encode Ω/°;
+    # degrade gracefully instead of crashing the loop.
+    if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
+        sys.stdout.reconfigure(errors="replace")
     if advice.is_empty:
         print("No action needed.")
     else:
