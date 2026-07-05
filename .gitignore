@@ -6,6 +6,9 @@ __pycache__/
 *.egg-info/
 dist/
 
+# Real house config stays local (contains home coordinates) — repo ships house.example.yaml
+config/house.yaml
+
 # Data (SQLite lives outside git)
 data/
 *.db

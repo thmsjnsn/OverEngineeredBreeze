@@ -41,7 +41,7 @@ def test_bad_orientation_rejected():
 def test_example_house_yaml_loads():
     # repo's example config must always validate
     from pathlib import Path
-    path = Path(__file__).resolve().parents[2] / "config" / "house.yaml"
+    path = Path(__file__).resolve().parents[2] / "config" / "house.example.yaml"
     cfg = load_house(path)
     assert cfg.rooms and cfg.windows and cfg.nodes
     assert cfg.outdoor_nodes, "example config should include an outdoor node"

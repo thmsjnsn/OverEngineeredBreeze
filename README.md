@@ -23,6 +23,8 @@ Requires [uv](https://docs.astral.sh/uv/) and an MQTT broker
 ([Mosquitto](https://mosquitto.org/download/)) on localhost.
 
 ```sh
+cp config/house.example.yaml config/house.yaml   # then edit: your rooms, windows,
+                                                 # coordinates (house.yaml stays local/untracked)
 cd server
 uv sync            # creates .venv with Python 3.12 + deps
 uv run pytest      # unit tests
