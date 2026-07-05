@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="dashboard" hx-get="/partials/dashboard" hx-trigger="every 60s" hx-swap="innerHTML">
+  {% include "_dashboard.html" %}
+</div>
+
+<section class="card">
+  <h2>Last 24 h — temperature</h2>
+  <canvas id="tempChart" height="130"></canvas>
+</section>
+
+<script>
+  const palette = ['#0b7285','#e8590c','#5f3dc4','#2b8a3e','#c92a2a','#846358'];
+  fetch('/api/history?hours=24').then(r => r.json()).then(series => {
+    const datasets = Object.entries(series).map(([label, points], i) => ({
+      label,
+      data: points.map(p => ({x: p.ts.slice(11, 16), y: p.temp_c})),
+      borderColor: palette[i % palette.length],
+      borderWidth: label === 'Outdoor' ? 2.5 : 1.5,
+      borderDash: label === 'Outdoor' ? [] : undefined,
+      pointRadius: 0, tension: 0.3,
+    }));
+    new Chart(document.getElementById('tempChart'), {
+      type: 'line',
+      data: { datasets },
+      options: {
+        animation: false,
+        scales: {
+          x: { type: 'category', ticks: { maxTicksLimit: 12, autoSkip: true } },
+          y: { title: { display: true, text: '°C' } },
+        },
+        plugins: { legend: { labels: { boxWidth: 18 } } },
+        interaction: { mode: 'nearest', intersect: false },
+      }
+    });
+  });
+</script>
+{% endblock %}

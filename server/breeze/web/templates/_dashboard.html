@@ -1,0 +1,86 @@
+{# refreshed by htmx every 60 s and after every action #}
+
+<section class="card rec">
+  {% if recommendation %}
+    <h2>Recommendation <span class="muted">({{ recommendation.age }})</span></h2>
+    <div>
+      {% for a in recommendation.actions %}
+        <span class="action {{ a.action }}">{{ a.action | upper }} · {{ a.label }} <span class="muted">({{ a.room }})</span></span>
+      {% endfor %}
+    </div>
+    <ul class="reasons">
+      {% for r in recommendation.reasons %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+    <div class="btnrow">
+      <button class="primary"
+              hx-post="/recommendations/{{ recommendation.id }}/confirm"
+              hx-target="#dashboard" hx-swap="innerHTML">✓ Done, windows adjusted</button>
+      <button hx-post="/recommendations/{{ recommendation.id }}/dismiss"
+              hx-target="#dashboard" hx-swap="innerHTML">Dismiss</button>
+    </div>
+  {% else %}
+    <h2>Recommendation</h2>
+    <p class="empty">Nothing to do right now.</p>
+    <div class="btnrow">
+      <button hx-post="/recommendations/refresh"
+              hx-target="#dashboard" hx-swap="innerHTML">↻ Re-evaluate now</button>
+    </div>
+  {% endif %}
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>Outdoor</h2>
+    {% if outdoor.temp is not none %}
+      <div class="big">{{ '%.1f' | format(outdoor.temp) }}°C</div>
+      <div class="muted">
+        {{ '%.0f' | format(outdoor.rh) }}% RH
+        {% if outdoor.gas_kohm is not none %} · air {{ '%.0f' | format(outdoor.gas_kohm) }} kΩ{% endif %}
+      </div>
+    {% else %}
+      <p class="empty">no outdoor data</p>
+    {% endif %}
+  </div>
+
+  {% for room in rooms %}
+  <div class="card">
+    <h2>{{ room.name }} <span class="muted">· floor {{ room.floor }}</span></h2>
+    {% if room.temp is not none %}
+      <div class="big">{{ '%.1f' | format(room.temp) }}°C</div>
+      <div class="muted">{{ '%.0f' | format(room.rh) }}% RH</div>
+    {% elif room.has_sensor %}
+      <p class="empty">sensor silent</p>
+    {% else %}
+      <p class="empty">no sensor</p>
+    {% endif %}
+    {% for w in room.windows %}
+      <div class="winrow">
+        <span>{{ w.label }} <span class="muted">{{ w.orientation }}</span></span>
+        <span>
+          <span class="state-{{ w.state }}">{{ w.state }}{% if w.assumed %}?{% endif %}</span>
+          {% if w.state_age %}<span class="muted"> {{ w.state_age }}</span>{% endif %}
+          <button hx-post="/windows/{{ w.id }}/set/{{ 'closed' if w.state == 'open' else 'open' }}"
+                  hx-target="#dashboard" hx-swap="innerHTML"
+                  title="record actual state">{{ 'I closed it' if w.state == 'open' else 'I opened it' }}</button>
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Sensor nodes</h2>
+  <table>
+    <tr><th>node</th><th>location</th><th>status</th><th>last seen</th><th>Wi-Fi</th></tr>
+    {% for n in nodes %}
+    <tr>
+      <td>{{ n.id }}</td>
+      <td>{{ n.location }}</td>
+      <td><span class="dot {{ n.status }}"></span>{{ n.status }}</td>
+      <td>{{ n.last_seen }}</td>
+      <td>{{ n.rssi ~ ' dBm' if n.rssi is not none else '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>

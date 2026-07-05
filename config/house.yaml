@@ -19,10 +19,10 @@ rooms:
   - { id: study,    name: Study,       floor: 1 }
 
 windows:
-  - { id: living_front,  room: living,  orientation: S,  height: low,  size: large }
-  - { id: kitchen_back,  room: kitchen, orientation: N,  height: low,  size: medium }
-  - { id: bedroom_front, room: bedroom, orientation: S,  height: high, size: medium }
-  - { id: study_back,    room: study,   orientation: N,  height: high, size: small }
+  - { id: living_front,  room: living,  orientation: NW,  height: low,  size: large }
+  - { id: kitchen_back,  room: kitchen, orientation: SE,  height: low,  size: medium }
+  - { id: bedroom_front, room: bedroom, orientation: SE,  height: high, size: medium }
+  - { id: study_back,    room: study,   orientation: NW,  height: high, size: small }
 
 nodes:
   - { id: esp32-living,  location: living,  sensor: aht20_bmp280 }

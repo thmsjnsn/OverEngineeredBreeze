@@ -23,6 +23,7 @@ import json
 import logging
 import sqlite3
 import statistics
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -268,18 +269,7 @@ def run_once(house: HouseConfig, conn: sqlite3.Connection,
     return advice
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--db", default="data/breeze.db")
-    ap.add_argument("--config", default="config/house.yaml")
-    ap.add_argument("--forecast-cache", default="data/forecast_cache.json")
-    args = ap.parse_args()
-    logging.basicConfig(level=logging.INFO)
-
-    house = load_house(args.config)
-    conn = db.connect(args.db)
-    advice = run_once(house, conn, args.forecast_cache)
-
+def _print_advice(advice: Advice) -> None:
     if advice.is_empty:
         print("No action needed.")
     else:
@@ -287,6 +277,28 @@ def main() -> None:
             print(f"  {a.action.upper():5s} {a.window_id}")
     for r in advice.reasons:
         print(f"  • {r}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--db", default="data/breeze.db")
+    ap.add_argument("--config", default="config/house.yaml")
+    ap.add_argument("--forecast-cache", default="data/forecast_cache.json")
+    ap.add_argument("--loop", type=int, metavar="SECONDS", default=None,
+                    help="re-evaluate every N seconds instead of once "
+                         "(prod uses a systemd timer; this is for dev)")
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO)
+
+    house = load_house(args.config)
+    conn = db.connect(args.db)
+
+    while True:
+        advice = run_once(house, conn, args.forecast_cache)
+        _print_advice(advice)
+        if args.loop is None:
+            break
+        time.sleep(args.loop)
 
 
 if __name__ == "__main__":

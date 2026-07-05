@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breeze</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌬️</text></svg>">
+  <style>
+    :root {
+      --bg: #f4f6f8; --card: #ffffff; --text: #1c2430; --muted: #68758a;
+      --accent: #0b7285; --open: #2b8a3e; --close: #c92a2a; --border: #e3e8ef;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12161c; --card: #1c232e; --text: #e8edf4; --muted: #93a1b5;
+        --accent: #3bc9db; --open: #69db7c; --close: #ff8787; --border: #2b3543;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      display: flex; align-items: baseline; gap: .6rem;
+      padding: 1rem 1.2rem .4rem;
+    }
+    header h1 { font-size: 1.25rem; margin: 0; }
+    header .sub { color: var(--muted); font-size: .85rem; }
+    main { max-width: 900px; margin: 0 auto; padding: 0 .8rem 3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .8rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: .9rem 1rem;
+    }
+    .card h2 { font-size: .95rem; margin: 0 0 .4rem; }
+    .big { font-size: 1.9rem; font-weight: 650; }
+    .muted { color: var(--muted); font-size: .85rem; }
+    .rec { border-left: 4px solid var(--accent); }
+    .rec ul.reasons { margin: .5rem 0; padding-left: 1.2rem; }
+    .rec .reasons li { margin: .25rem 0; font-size: .92rem; }
+    .action { display: inline-block; margin: .15rem .3rem .15rem 0; padding: .25rem .6rem;
+              border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .action.open  { background: color-mix(in srgb, var(--open) 15%, transparent);  color: var(--open); }
+    .action.close { background: color-mix(in srgb, var(--close) 15%, transparent); color: var(--close); }
+    .btnrow { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+    button {
+      font: inherit; border: 1px solid var(--border); border-radius: 8px;
+      padding: .45rem .9rem; cursor: pointer; background: var(--card); color: var(--text);
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .winrow { display: flex; align-items: center; justify-content: space-between;
+              gap: .4rem; padding: .25rem 0; font-size: .9rem; }
+    .winrow .state-open  { color: var(--open); font-weight: 600; }
+    .winrow .state-closed { color: var(--muted); }
+    .winrow button { padding: .15rem .55rem; font-size: .8rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    td, th { text-align: left; padding: .3rem .4rem; border-top: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 500; border-top: none; }
+    .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .35em; }
+    .dot.online { background: var(--open); }
+    .dot.offline, .dot.unknown { background: var(--close); }
+    section { margin-top: 1.2rem; }
+    canvas { max-width: 100%; }
+    .empty { color: var(--muted); font-style: italic; }
+  </style>
+  <script src="/static/htmx.min.js"></script>
+  <script src="/static/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌬️ Breeze</h1>
+    <span class="sub">passive cooling advisor</span>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
