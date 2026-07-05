@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+
+# Data (SQLite lives outside git)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# PlatformIO
+firmware/.pio/
+firmware/src/secrets.h
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

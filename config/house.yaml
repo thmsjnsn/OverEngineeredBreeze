@@ -1,0 +1,30 @@
+# OverEngineeredBreeze house configuration — EDIT THIS to match your house.
+#
+# rooms:    every room that has a sensor node or a window you care about.
+# windows:  orientation = compass direction the window faces (N/NE/E/SE/S/SW/W/NW).
+#           height = "low" (ground level / normal) or "high" (upper floor, skylight,
+#           stairwell top) — used for stack-effect pairing when wind is calm.
+# nodes:    id must match the node id the ESP32 publishes with
+#           (topic breeze/<id>/reading). location = a room id, or "outdoor".
+
+site:
+  latitude: 52.37     # <-- set your coordinates (used for weather forecast)
+  longitude: 4.90
+  timezone: auto
+
+rooms:
+  - { id: living,   name: Living room, floor: 0 }
+  - { id: kitchen,  name: Kitchen,     floor: 0 }
+  - { id: bedroom,  name: Bedroom,     floor: 1 }
+  - { id: study,    name: Study,       floor: 1 }
+
+windows:
+  - { id: living_front,  room: living,  orientation: S,  height: low,  size: large }
+  - { id: kitchen_back,  room: kitchen, orientation: N,  height: low,  size: medium }
+  - { id: bedroom_front, room: bedroom, orientation: S,  height: high, size: medium }
+  - { id: study_back,    room: study,   orientation: N,  height: high, size: small }
+
+nodes:
+  - { id: esp32-living,  location: living,  sensor: aht20_bmp280 }
+  - { id: esp32-bedroom, location: bedroom, sensor: aht20_bmp280 }
+  - { id: esp32-outdoor, location: outdoor, sensor: bme688 }
